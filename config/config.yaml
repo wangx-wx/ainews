@@ -1,11 +1,8 @@
-hacker_news:
-  limit: 10
-
 github_trending:
   url: "https://github.com/trending"
   language: ""        # 留空表示所有语言，可指定如 "python"
   since: "weekly"      # daily | weekly | monthly
-  limit: 10
+  limit: 8
 
 arxiv:
   categories:
@@ -13,7 +10,7 @@ arxiv:
     - "cs.LG"
     - "cs.CL"
     - "cs.CV"
-  max_results: 10
+  max_results: 8
   sort_by: "submittedDate"   # submittedDate | relevance | lastUpdatedDate
 
 rss:
@@ -29,6 +26,9 @@ rss:
     - name: "Towards Data Science"
       url: "https://towardsdatascience.com/feed"
   limit_per_feed: 3
+
+hacker_news:
+  limit: 8
 
 output:
   dir: "output"

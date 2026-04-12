@@ -6,7 +6,7 @@ writer.py
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Dict, Any
 
 logger = logging.getLogger(__name__)
@@ -24,7 +24,7 @@ class JsonWriter:
         """
         os.makedirs(self._output_dir, exist_ok=True)
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(timezone(timedelta(hours=8)))
         filename = self._filename_template.replace(
             "{date}", now.strftime("%Y%m%d_%H%M%S")
         )
