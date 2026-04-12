@@ -1,7 +1,10 @@
+hacker_news:
+  limit: 10
+
 github_trending:
   url: "https://github.com/trending"
   language: ""        # 留空表示所有语言，可指定如 "python"
-  since: "daily"      # daily | weekly | monthly
+  since: "weekly"      # daily | weekly | monthly
   limit: 10
 
 arxiv:
@@ -25,18 +28,7 @@ rss:
       url: "https://feed.infoq.com/"
     - name: "Towards Data Science"
       url: "https://towardsdatascience.com/feed"
-  limit_per_feed: 5
-
-reddit:
-  client_id: "YOUR_CLIENT_ID"
-  client_secret: "YOUR_CLIENT_SECRET"
-  user_agent: "info-aggregator/1.0"
-  subreddits:
-    - "programming"
-    - "MachineLearning"
-    - "technology"
-  sort: "hot"          # hot | new | top
-  limit_per_sub: 5
+  limit_per_feed: 3
 
 output:
   dir: "output"

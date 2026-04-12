@@ -37,10 +37,10 @@ class RssItem:
 
 
 @dataclass
-class RedditItem:
-    subreddit: str
+class HackerNewsItem:
     title: str
     url: str
+    author: str
     score: int
     comments: int
     published: str

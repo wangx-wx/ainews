@@ -8,12 +8,11 @@ import os
 import sys
 
 import yaml
-from dotenv import load_dotenv
 
 from aggregator import Aggregator
 from fetchers.arxiv_fetcher import ArxivFetcher
 from fetchers.github_fetcher import GithubTrendingFetcher
-from fetchers.reddit_fetcher import RedditFetcher
+from fetchers.hackernews_fetcher import HackerNewsFetcher
 from fetchers.rss_fetcher import RssFetcher
 from writer import JsonWriter
 
@@ -35,10 +34,6 @@ logger = logging.getLogger(__name__)
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "config", "config.yaml")
 
 
-# 在加载配置之前先加载 .env 文件中的环境变量
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
-
-
 def load_config() -> dict:
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -50,6 +45,14 @@ def load_config() -> dict:
 
 def build_fetchers(cfg: dict) -> list:
     fetchers = []
+
+    # Hacker News
+    hn = cfg.get("hacker_news", {})
+    fetchers.append(
+        HackerNewsFetcher(
+            limit=hn.get("limit", 10),
+        )
+    )
 
     # GitHub Trending
     gh = cfg.get("github_trending", {})
@@ -80,37 +83,7 @@ def build_fetchers(cfg: dict) -> list:
         )
     )
 
-    # Reddit（优先从环境变量读取凭据，其次使用 config.yaml 中的值）
-    rd = cfg.get("reddit", {})
-    rd_client_id = os.environ.get("REDDIT_CLIENT_ID", rd.get("client_id", "YOUR_CLIENT_ID"))
-    rd_client_secret = os.environ.get("REDDIT_CLIENT_SECRET", rd.get("client_secret", "YOUR_CLIENT_SECRET"))
-    if _reddit_configured(rd_client_id, rd_client_secret):
-        fetchers.append(
-            RedditFetcher(
-                client_id=rd_client_id,
-                client_secret=rd_client_secret,
-                user_agent=rd.get("user_agent", "info-aggregator/1.0"),
-                subreddits=rd.get("subreddits", []),
-                sort=rd.get("sort", "hot"),
-                limit_per_sub=rd.get("limit_per_sub", 5),
-            )
-        )
-    else:
-        logger.warning(
-            "[Reddit] 未配置 client_id / client_secret，已跳过。"
-            "请前往 https://www.reddit.com/prefs/apps 创建应用后填入 config.yaml。"
-        )
-
     return fetchers
-
-
-def _reddit_configured(client_id: str, client_secret: str) -> bool:
-    return (
-        client_id != "YOUR_CLIENT_ID"
-        and client_secret != "YOUR_CLIENT_SECRET"
-        and client_id != "your_client_id"
-        and client_secret != "your_client_secret"
-    )
 
 
 # ------------------------------------------------------------------ #
